@@ -242,3 +242,37 @@
     }, 30);
   });
 })();
+
+/* ---------- certificate lightbox ---------- */
+(function () {
+  var lb = document.getElementById('lb');
+  if (!lb) return;
+  var img = document.getElementById('lbImg');
+  var cap = document.getElementById('lbCap');
+  var closeBtn = document.getElementById('lbClose');
+  var last = null;
+  function open(btn) {
+    last = btn;
+    img.src = btn.getAttribute('data-cert');
+    var inner = btn.querySelector('img');
+    img.alt = inner ? inner.alt : 'Certificate';
+    cap.textContent = btn.getAttribute('data-cap') || '';
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function shut() {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    img.removeAttribute('src');
+    if (last) last.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.cert-media');
+    if (b) { e.preventDefault(); open(b); return; }
+    if (e.target === lb || e.target.closest('.lb-close')) shut();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.hidden && (e.key === 'Escape' || e.key === 'Esc')) shut();
+  });
+})();
