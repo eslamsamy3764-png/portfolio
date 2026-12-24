@@ -276,3 +276,29 @@
     if (!lb.hidden && (e.key === 'Escape' || e.key === 'Esc')) shut();
   });
 })();
+
+/* hero portrait: reference motion (mouse offset + scroll parallax) */
+(function () {
+  var p = document.querySelector('.hero__person');
+  if (!p) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero = document.querySelector('.hero');
+  var cx = innerWidth / 2, cy = innerHeight / 2;
+  var sx = 0, sy = 0, ss = 1, running = false;
+  function want() {
+    var hh = (hero && hero.offsetHeight) || innerHeight;
+    var y = Math.min(Math.max(window.scrollY, 0), hh);
+    return [(cx / innerWidth - 0.5) * 22, (cy / innerHeight - 0.5) * 8 + y * 0.12, 1 + 0.06 * (y / hh)];
+  }
+  function frame() {
+    var t = want();
+    sx += (t[0] - sx) * 0.12; sy += (t[1] - sy) * 0.12; ss += (t[2] - ss) * 0.12;
+    p.style.transform = 'translate3d(' + sx.toFixed(2) + 'px,' + sy.toFixed(2) + 'px,0) scale(' + ss.toFixed(4) + ')';
+    if (Math.abs(t[0] - sx) + Math.abs(t[1] - sy) + Math.abs(t[2] - ss) > 0.02) requestAnimationFrame(frame);
+    else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  addEventListener('pointermove', function (e) { cx = e.clientX; cy = e.clientY; kick(); }, { passive: true });
+  addEventListener('scroll', kick, { passive: true });
+  kick();
+})();
