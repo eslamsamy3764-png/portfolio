@@ -547,7 +547,7 @@ html[data-theme=light]{
 }
 html[data-theme=light] .name{font-weight:800;letter-spacing:-.062em}
 html[data-theme=light] .name .w1{font-weight:800}
-html[data-theme=light] .name .w2{font-weight:800;letter-spacing:-.03em}
+html[data-theme=light] .name .w2{font-weight:800;letter-spacing:-.03em;color:var(--signal)}
 html[data-theme=light] .title{font-weight:700;letter-spacing:-.05em}
 html[data-theme=light] .open__word{font-weight:800;letter-spacing:-.068em}
 html[data-theme=light] .big{font-weight:700;letter-spacing:-.05em}
