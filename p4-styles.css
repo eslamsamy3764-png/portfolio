@@ -533,3 +533,33 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-off
 .cert-media:active img{transform:scale(1.01)}
 section[id],main[id],div[id]{scroll-margin-top:96px}
 @media (max-width:759px){section[id],main[id],div[id]{scroll-margin-top:76px}}
+
+/* ================= LIGHT THEME - reference restyle =================
+   Cream ground, near-black heavy display type, one orange accent,
+   flat white cards, thin hairlines. Dark theme untouched. */
+html[data-theme=light]{
+  --bg:#f2efe7;--bg-2:#f7f5f0;--tile:#ffffff;--tile-2:#faf8f3;
+  --ink:#0c0c0c;--ink-2:rgba(12,12,12,.72);--ink-3:rgba(12,12,12,.54);--ink-4:rgba(12,12,12,.34);
+  --hair:rgba(12,12,12,.13);--hair-2:rgba(12,12,12,.26);
+  --signal:#FF5A1A;--signal-2:#d94208;--amber:#e14a10;--teal:#FF5A1A;--ivory:#d94208;
+  --plate:rgba(242,239,231,.96);
+  --radius:clamp(18px,2vw,30px);
+}
+html[data-theme=light] .name{font-weight:800;letter-spacing:-.062em}
+html[data-theme=light] .name .w1{font-weight:800}
+html[data-theme=light] .name .w2{font-weight:800;letter-spacing:-.03em}
+html[data-theme=light] .title{font-weight:700;letter-spacing:-.05em}
+html[data-theme=light] .open__word{font-weight:800;letter-spacing:-.068em}
+html[data-theme=light] .big{font-weight:700;letter-spacing:-.05em}
+html[data-theme=light] .proj-title{font-weight:700;letter-spacing:-.045em}
+html[data-theme=light] .project__name{font-weight:700;letter-spacing:-.035em}
+html[data-theme=light] .foot-name{font-weight:800;letter-spacing:-.062em}
+html[data-theme=light] .row-t{font-weight:600}
+html[data-theme=light] .cert-cap h4,html[data-theme=light] .acard h4,html[data-theme=light] .tl-body h4{font-weight:600}
+html[data-theme=light] .hero-right .pill:not(.ghost){color:#fff}
+html[data-theme=light] .project__light{display:none}
+html[data-theme=light] .hero__ring{background:none}
+html[data-theme=light] .project{border-radius:22px;box-shadow:inset 0 0 0 1px var(--hair),0 1px 2px rgba(12,12,12,.05)}
+html[data-theme=light] .project__visual img{border-radius:14px}
+html[data-theme=light] .cert-card{box-shadow:0 1px 2px rgba(12,12,12,.04)}
+html[data-theme=light] .cert-media{background:#f7f5f0}
