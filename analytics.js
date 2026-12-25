@@ -74,7 +74,7 @@
         if (id === 'certificates') { claritySet('reached_certificates', 'yes'); }
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.35 });
+    }, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
 
     SECTIONS.forEach(function (id) {
       var el = document.getElementById(id);
