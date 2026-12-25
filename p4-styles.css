@@ -74,8 +74,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-off
 .bar.solid{border-bottom-color:var(--hair);background:color-mix(in srgb,var(--bg) 94%,transparent)}
 .brand{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.02em;font-weight:500;white-space:nowrap}
 .mark{width:24px;height:24px;flex:none}
-.mark circle,.mark path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-.mark path{stroke:var(--signal)}
+.mark circle,.mark path{fill:none;stroke:currentColor;stroke-width:5.4;stroke-linecap:round}
+.mark path.accent{stroke:var(--signal)}
 .links{display:none;gap:22px}
 .links a{display:inline-flex;gap:6px;align-items:baseline;font-size:11px;letter-spacing:.06em;color:var(--ink-2);transition:color .3s var(--snap)}
 .links a i{font-style:normal;font-size:9px;letter-spacing:var(--track-label);color:var(--ink-4)}
